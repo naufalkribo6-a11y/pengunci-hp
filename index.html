@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>SISTEM PENGUNCI</title>
+    <style>
+        body { background-color: #000; color: #ff0000; font-family: 'Courier New', monospace; margin: 0; overflow: hidden; }
+        .setup-page, .lock-page { height: 100vh; width: 100vw; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+        .lock-page { display: none; background: radial-gradient(circle, #200000 0%, #000000 100%); z-index: 9999; position: fixed; top:0; left:0; }
+        input { padding: 12px; margin: 10px; border: 1px solid #f00; background: #111; color: #0f0; width: 80%; text-align: center; }
+        button { padding: 15px 30px; background: #f00; color: #fff; border: none; font-weight: bold; cursor: pointer; }
+        .glitch { font-size: 1.5em; font-weight: bold; text-transform: uppercase; animation: shake 0.5s infinite; }
+        @keyframes shake { 0% {transform: translate(0)} 25% {transform: translate(2px, -2px)} 50% {transform: translate(-2px, 2px)} 100% {transform: translate(0)} }
+        .scroll-text { margin-top: 20px; font-size: 0.8em; color: #555; animation: fade 2s infinite; }
+        @keyframes fade { 0%, 100% {opacity: 1} 50% {opacity: 0.3} }
+    </style>
+</head>
+<body>
+
+    <div id="setup" class="setup-page">
+        <h2>LOCKER COMMANDER</h2>
+        <p>Masukkan No WA Target:</p>
+        <input type="number" id="waNum" placeholder="628xxxxxxxx">
+        <button onclick="startAttack()">KIRIM VIRUS LOCK</button>
+    </div>
+
+    <div id="locker" class="lock-page">
+        <div class="glitch">HP ANDA TELAH TERKUNCI!</div>
+        <p style="color: #fff; margin: 20px;">Sistem telah dienkripsi oleh tubles93_txt</p>
+        
+        <div class="scroll-text">--- scroll ke bawah untuk input ---</div>
+        
+        <div style="margin-top: 500px;"> <p>MASUKKAN KATA SANDI:</p>
+            <input type="password" id="passInput" placeholder="Sandi...">
+            <br>
+            <button onclick="unlock()">BUKA KUNCI</button>
+        </div>
+    </div>
+
+    <script>
+        // Logika FE (Frontend Lock)
+        function startAttack() {
+            let num = document.getElementById('waNum').value;
+            if(num) {
+                alert("Payload Terkirim ke " + num + "!");
+                // Simulasi: Di APK target, ini akan langsung aktif
+                document.getElementById('setup').style.display = 'none';
+                document.getElementById('locker').style.display = 'flex';
+            }
+        }
+
+        function unlock() {
+            let pass = document.getElementById('passInput').value;
+            if(pass === "ban tubles") {
+                alert("KUNCI DIBUKA!");
+                document.getElementById('locker').style.display = 'none';
+                document.getElementById('setup').style.display = 'flex';
+            } else {
+                alert("SANDI SALAH! HP TETAP TERKUNCI.");
+            }
+        }
+
+        // Mencegah Tombol Back (Hanya berlaku di beberapa WebView)
+        history.pushState(null, null, location.href);
+        window.onpopstate = function () {
+            history.go(1);
+        };
+    </script>
+</body>
+</html>
